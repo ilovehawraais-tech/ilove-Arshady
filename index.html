@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>عيد ميلاد رشودي</title>
+<link href="https://fonts.googleapis.com/css2?family=San+Francisco&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  font-family:'San Francisco', sans-serif;
+  background: linear-gradient(180deg,#050b1f,#0b1f3f);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+h1{
+  font-family:'Pacifico', cursive;
+  color:#ff9ecf;
+  margin-top:60px;
+  font-size:42px;
+  text-shadow:0 0 15px pink;
+}
+p{
+  font-size:18px;
+  line-height:1.7;
+}
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:25px;
+  background:#1a2f6b;
+  color:white;
+  font-size:18px;
+  cursor:pointer;
+  margin:15px;
+  transition: all 0.2s ease;
+}
+button:hover{
+  transform:scale(1.05);
+  background:#2c4596;
+}
+.section{
+  margin-top:80px;
+}
+.star,.fallStar{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  animation:twinkle 3s infinite;
+}
+@keyframes twinkle{
+  0%{opacity:.3;}
+  50%{opacity:1;}
+  100%{opacity:.3;}
+}
+.heart,.kiss,.flower{
+  position:absolute;
+  font-size:26px;
+  animation:float 4s linear forwards;
+}
+@keyframes float{
+  0%{transform:translateY(0);opacity:1;}
+  100%{transform:translateY(-400px);opacity:0;}
+}
+#cake{
+  font-size:120px;
+  cursor:pointer;
+  margin-top:20px;
+  transition: transform 0.2s;
+}
+#loveText{
+  font-size:24px;
+  margin-top:20px;
+}
+#loveCounter{
+  margin-top:10px;
+  font-size:20px;
+  color:#ffb6c1;
+}
+#pulseHeart{
+  font-size:80px;
+  position:fixed;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  animation:pulse 1s infinite;
+  pointer-events:none;
+  opacity:0.5;
+}
+@keyframes pulse{
+  0%{transform:translate(-50%,-50%) scale(1);}
+  50%{transform:translate(-50%,-50%) scale(1.2);}
+  100%{transform:translate(-50%,-50%) scale(1);}
+}
+</style>
+</head>
+<body>
+
+<h1>عيد ميلاد سعيدد رشوديي</h1>
+
+<p>كلعام وانت بخير<br>ان شاء الله دوم تكون سعيد<br>ونبقى وي بعض فور ايفر<br>افضل ناسي انت ياروحيي محح 💋</p>
+
+<button onclick="startMusic()">افتح الرسالة</button>
+
+<div class="section">
+  <div id="loveCounter">احبك: 0 مرات</div>
+  <button onclick="showLove()" id="loveBtn">احبك</button>
+  <div id="loveText"></div>
+
+  <p style="margin-top:40px;font-size:22px;">تحبني؟</p>
+  <button id="yesBtn" onclick="yesLove()">نعم</button>
+  <button id="noBtn" onmousemove="moveNo()">لا</button>
+</div>
+
+<div class="section">
+  <button onclick="explodeHearts()">مفاجأة</button>
+</div>
+
+<div class="section">
+  <p style="font-size:22px;">اتمنى امنيه وطفي الشمعه</p>
+  <div id="cake">🎂</div>
+</div>
+
+<div id="pulseHeart">❤️</div>
+
+<audio id="song" loop>
+<source src="https://cdn.pixabay.com/download/audio/2021/10/26/audio_3e6f0d4d3b.mp3">
+</audio>
+
+<script>
+let loveCount=0;
+const loves=[
+"احبك","I love you","Te amo","Je t’aime","Ti amo",
+"Ich liebe dich","Seni seviyorum","Dooset daram",
+"Ya tebya lyublyu","Saranghae","Aishiteru","Wo ai ni",
+"Eu te amo","S’agapo","Main tumse pyaar karta hoon",
+"Mujhe tumse mohabbat hai","Ez ji te hez dikim",
+"Aku cinta kamu","Mahal kita"
+];
+let index=0;
+
+function startMusic(){ document.getElementById("song").play(); }
+
+function showLove(){
+  loveCount++;
+  document.getElementById("loveCounter").innerText="احبك: "+loveCount+" مرات";
+  const txt=document.getElementById("loveText");
+  txt.style.transform="scale(1.2)";
+  setTimeout(()=>txt.style.transform="scale(1)",200);
+  if(index<loves.length){ txt.innerHTML=loves[index]; index++; }
+  else{ txt.innerHTML="احبك ب 19 لغة يا كيوتي"; }
+}
+
+function yesLove(){
+  for(let i=0;i<35;i++){
+    let kiss=document.createElement("div");
+    kiss.className="kiss";
+    kiss.innerHTML="💋";
+    kiss.style.left=Math.random()*window.innerWidth+"px";
+    kiss.style.top=Math.random()*window.innerHeight+"px";
+    document.body.appendChild(kiss);
+    setTimeout(()=>kiss.remove(),4000);
+  }
+}
+
+function moveNo(){
+  const btn=document.getElementById("noBtn");
+  const yesBtn=document.getElementById("yesBtn");
+  const rect = yesBtn.getBoundingClientRect();
+  btn.style.position="absolute";
+  btn.style.left=rect.right + 10 + Math.random()*5 + "px";
+  btn.style.top=rect.top + Math.random()*5 + "px";
+}
+
+function explodeHearts(){
+  const hearts=["❤️","💙","🤍","💖","💕"];
+  for(let i=0;i<60;i++){
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+    heart.style.left=Math.random()*window.innerWidth+"px";
+    heart.style.top=Math.random()*window.innerHeight+"px";
+    heart.style.fontSize=(Math.random()*30+20)+"px";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),4000);
+  }
+}
+
+function blowCandle(){
+  const cake=document.getElementById("cake");
+  cake.style.transform="scale(0.9)";
+  setTimeout(()=>cake.style.transform="scale(1)",200);
+  for(let i=0;i<70;i++){
+    let item=document.createElement("div");
+    item.className=Math.random()>0.5?"heart":"flower";
+    item.innerHTML=Math.random()>0.5?"❤️":"🌹";
+    item.style.left=Math.random()*window.innerWidth+"px";
+    item.style.top=Math.random()*window.innerHeight+"px";
+    document.body.appendChild(item);
+    setTimeout(()=>item.remove(),4000);
+  }
+}
+
+for(let i=0;i<120;i++){
+  let star=document.createElement("div");
+  star.className="star";
+  star.style.left=Math.random()*window.innerWidth+"px";
+  star.style.top=Math.random()*window.innerHeight+"px";
+  document.body.appendChild(star);
+}
+
+function drawName(){
+  const name="ARSHAD";
+  const startX=window.innerWidth/2-150;
+  const startY=80;
+  for(let i=0;i<name.length;i++){
+    let star=document.createElement("div");
+    star.className="star";
+    star.style.left=(startX+i*60)+"px";
+    star.style.top=startY+"px";
+    star.style.width="4px";
+    star.style.height="4px";
+    star.style.boxShadow="0 0 10px white";
+    document.body.appendChild(star);
+  }
+}
+drawName();
+
+setInterval(()=>{
+  let fs=document.createElement("div");
+  fs.className="fallStar";
+  fs.style.left=Math.random()*window.innerWidth+"px";
+  fs.style.top="-5px";
+  fs.style.width="3px"; fs.style.height="3px";
+  fs.style.background="white";
+  document.body.appendChild(fs);
+  let fall=setInterval(()=>{
+    let top=parseFloat(fs.style.top);
+    if(top<window.innerHeight){ fs.style.top=(top+5)+"px"; }
+    else{ fs.remove(); clearInterval(fall);}
+  },20);
+},500);
+
+document.getElementById("cake").addEventListener("click",blowCandle);
+</script>
+</body>
+  </html>
